@@ -1,0 +1,550 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Web Forge</title>
+<style>
+:root{--main:#4f46e5;--accent:#f97316;--green:#25d366;--bg:#f8fafc;--text:#1e293b;--muted:#64748b;}
+body.dark{--bg:#0f172a;--text:#e2e8f0;--muted:#94a3b8;--main:#818cf8;--panel:#1e293b;--line:#334155;}
+body.dark nav{background:rgba(15,23,42,.92);box-shadow:0 2px 12px rgba(0,0,0,.4);}
+body.dark .hero{background:linear-gradient(135deg,#1e1b4b,#0f172a);}
+body.dark .hero-card,body.dark .card,body.dark .step,body.dark .project,body.dark .faq-wrap details,body.dark form,body.dark .feedback{background:#1e293b;}
+body.dark input,body.dark select,body.dark textarea{background:#0f172a;border-color:#334155;color:#e2e8f0;}
+body.dark .skills span{background:#312e81;color:#c7d2fe;}
+body.dark .badge{background:#431407;color:#fdba74;}
+body.dark nav ul a{color:#e2e8f0;}
+#langBtn,#themeBtn{background:transparent;border:2px solid var(--main);color:var(--main);border-radius:50px;padding:6px 16px;font-weight:700;cursor:pointer;font-family:inherit;transition:background .2s,color .2s;}
+#langBtn:hover,#themeBtn:hover{background:var(--main);color:#fff;}
+*{margin:0;padding:0;box-sizing:border-box;}
+html{scroll-behavior:smooth;}
+body{font-family:'Segoe UI',Tahoma,Arial,sans-serif;background:var(--bg);color:var(--text);line-height:1.9;}
+a{text-decoration:none;}
+nav{position:sticky;top:0;z-index:50;background:rgba(255,255,255,.92);backdrop-filter:blur(8px);box-shadow:0 2px 12px rgba(0,0,0,.06);display:flex;justify-content:space-between;align-items:center;padding:14px 5%;flex-wrap:wrap;gap:10px;}
+nav .logo{font-weight:800;font-size:1.3rem;color:var(--main);}
+nav ul{list-style:none;display:flex;gap:22px;flex-wrap:wrap;}
+nav ul a{color:var(--text);font-weight:600;transition:color .2s;}
+nav ul a:hover{color:var(--accent);}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;align-items:center;gap:40px;padding:90px 5% 80px;background:linear-gradient(135deg,#eef2ff,#fff7ed);}
+.hero h1{font-size:3rem;line-height:1.3;margin-bottom:12px;}
+.hero h1 span{color:var(--main);}
+.hero p{font-size:1.2rem;color:var(--muted);margin-bottom:28px;}
+.hero-btns{display:flex;gap:14px;flex-wrap:wrap;}
+.btn{display:inline-block;padding:14px 32px;border-radius:50px;font-weight:700;font-size:1.05rem;transition:transform .25s,box-shadow .25s;border:none;cursor:pointer;font-family:inherit;}
+.btn:hover{transform:translateY(-4px);box-shadow:0 10px 24px rgba(0,0,0,.15);}
+.btn-wa{background:var(--green);color:#fff;}
+.btn-main{background:var(--main);color:#fff;}
+.hero-card{background:#fff;border-radius:24px;padding:36px;box-shadow:0 20px 50px rgba(79,70,229,.18);text-align:center;animation:float 4s ease-in-out infinite;}
+.hero-card .avatar{width:120px;height:120px;border-radius:50%;background:linear-gradient(135deg,var(--main),var(--accent));color:#fff;font-size:3rem;font-weight:800;display:flex;align-items:center;justify-content:center;margin:0 auto 16px;}
+.hero-card h3{font-size:1.4rem;}
+.hero-card p{font-size:1rem;margin:6px 0 0;}
+@keyframes float{0%,100%{transform:translateY(0)}50%{transform:translateY(-14px)}}
+section{padding:80px 5%;max-width:1150px;margin:0 auto;}
+section h2{text-align:center;font-size:2.1rem;margin-bottom:10px;}
+section h2::after{content:'';display:block;width:70px;height:5px;border-radius:5px;background:var(--accent);margin:12px auto 0;}
+.sub{text-align:center;color:var(--muted);margin-bottom:44px;}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:center;}
+.about p{margin-bottom:14px;color:var(--muted);font-size:1.05rem;}
+.skills{display:flex;flex-wrap:wrap;gap:10px;}
+.skills span{background:#e0e7ff;color:var(--main);padding:8px 18px;border-radius:50px;font-weight:700;font-size:.95rem;transition:background .2s,color .2s;}
+.skills span:hover{background:var(--main);color:#fff;}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:24px;}
+.card{background:#fff;border-radius:20px;padding:32px 26px;box-shadow:0 6px 24px rgba(0,0,0,.06);transition:transform .3s,box-shadow .3s;border-top:5px solid var(--main);}
+.card:nth-child(even){border-top-color:var(--accent);}
+.card:hover{transform:translateY(-10px);box-shadow:0 18px 40px rgba(79,70,229,.2);}
+.card h3{margin-bottom:8px;}
+.card p{color:var(--muted);}
+.steps{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:24px;counter-reset:s;}
+.step{background:#fff;border-radius:20px;padding:30px 24px;text-align:center;box-shadow:0 6px 24px rgba(0,0,0,.06);counter-increment:s;transition:transform .3s;}
+.step:hover{transform:scale(1.05);}
+.step::before{content:counter(s);display:flex;width:50px;height:50px;border-radius:50%;background:var(--accent);color:#fff;font-weight:800;font-size:1.4rem;align-items:center;justify-content:center;margin:0 auto 14px;}
+.project{display:grid;grid-template-columns:1fr 1.3fr;border-radius:22px;overflow:hidden;background:#fff;box-shadow:0 10px 34px rgba(0,0,0,.09);transition:transform .3s,box-shadow .3s;}
+.project:hover{transform:translateY(-8px);box-shadow:0 20px 44px rgba(79,70,229,.2);}
+.project .side{background:linear-gradient(135deg,#10b981,#06b6d4);color:#fff;padding:44px 30px;display:flex;flex-direction:column;justify-content:center;text-align:center;}
+.project .side b{font-size:2.6rem;letter-spacing:3px;}
+.project .side span{opacity:.9;}
+.project .body{padding:36px;}
+.badge{display:inline-block;background:#fff7ed;color:#c2410c;font-weight:700;padding:4px 16px;border-radius:50px;font-size:.92rem;margin-bottom:12px;}
+.project h3{margin-bottom:8px;font-size:1.4rem;}
+.project p{color:var(--muted);margin-bottom:18px;}
+.feedback{margin-top:36px;background:#fff;border-radius:22px;padding:32px;box-shadow:0 10px 30px rgba(0,0,0,.08);}
+.feedback h3{font-size:1.4rem;margin-bottom:4px;}
+.feedback .fb-sub{color:var(--muted);margin-bottom:20px;}
+.feedback form{box-shadow:none;padding:0;border-radius:0;}
+.stars-input{display:flex;flex-direction:row-reverse;justify-content:flex-end;gap:6px;}
+.stars-input input{display:none;}
+.stars-input label{font-size:2.2rem;color:#cbd5e1;cursor:pointer;transition:color .2s,transform .2s;margin:0;}
+.stars-input label:hover,.stars-input label:hover ~ label,.stars-input input:checked ~ label{color:#facc15;}
+.stars-input label:hover{transform:scale(1.2);}
+.plans{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:24px;}
+.plan{background:#fff;border-radius:22px;padding:34px 26px;text-align:center;box-shadow:0 8px 28px rgba(0,0,0,.07);transition:transform .3s,box-shadow .3s;border-top:5px solid var(--accent);}
+.plan:nth-child(2){border-top-color:var(--main);}
+.plan:hover{transform:translateY(-10px);box-shadow:0 18px 40px rgba(79,70,229,.2);}
+.plan h3{margin-bottom:8px;font-size:1.3rem;}
+.plan p{color:var(--muted);margin-bottom:18px;}
+.plan .price{display:block;font-weight:800;color:var(--main);margin-bottom:18px;}
+body.dark .plan{background:#1e293b;}
+.skill-row{margin-bottom:22px;}
+.skill-row .top{display:flex;justify-content:space-between;font-weight:700;margin-bottom:6px;}
+.bar{height:12px;background:#e2e8f0;border-radius:50px;overflow:hidden;}
+.bar span{display:block;height:100%;width:0;border-radius:50px;background:linear-gradient(90deg,var(--main),var(--accent));transition:width 1.4s ease;}
+body.dark .bar{background:#334155;}
+.socials{display:flex;justify-content:center;gap:14px;margin-bottom:16px;flex-wrap:wrap;}
+.socials a{border:2px solid #c7d2fe;color:#c7d2fe;padding:6px 18px;border-radius:50px;font-weight:700;transition:background .2s,color .2s;}
+.socials a:hover{background:#c7d2fe;color:#1e1b4b;}
+#toTop{position:fixed;bottom:22px;right:22px;z-index:98;width:48px;height:48px;border-radius:50%;border:none;background:var(--main);color:#fff;font-size:1.4rem;cursor:pointer;box-shadow:0 8px 20px rgba(79,70,229,.4);opacity:0;pointer-events:none;transition:opacity .3s,transform .3s;}
+#toTop.show{opacity:1;pointer-events:auto;}
+#toTop:hover{transform:translateY(-4px);}
+#welcome{position:fixed;inset:0;z-index:999;background:linear-gradient(135deg,#4f46e5,#f97316);color:#fff;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:10px;transition:opacity .6s,visibility .6s;}
+#welcome.hide{opacity:0;visibility:hidden;}
+#welcome h1{font-size:2.4rem;}
+#welcome p{font-size:1.2rem;opacity:.9;}
+.faq-wrap{max-width:760px;margin:0 auto;}
+.faq-wrap details{background:#fff;border-radius:14px;padding:18px 22px;margin-bottom:14px;box-shadow:0 4px 16px rgba(0,0,0,.05);}
+.faq-wrap summary{cursor:pointer;font-weight:700;}
+.faq-wrap details[open] summary{color:var(--main);margin-bottom:8px;}
+.faq-wrap p{color:var(--muted);}
+.contact{display:grid;grid-template-columns:1fr 1.2fr;gap:36px;align-items:start;}
+.contact-info{background:linear-gradient(135deg,var(--main),#7c3aed);color:#fff;border-radius:22px;padding:36px;}
+.contact-info h3{margin-bottom:12px;font-size:1.5rem;}
+.contact-info p{margin-bottom:22px;opacity:.92;}
+.contact-info .btn-wa{display:block;text-align:center;}
+form{background:#fff;border-radius:22px;padding:32px;box-shadow:0 10px 30px rgba(0,0,0,.08);display:flex;flex-direction:column;gap:16px;}
+label{font-weight:700;font-size:.95rem;display:block;margin-bottom:4px;}
+input,select,textarea{width:100%;padding:13px 14px;border-radius:12px;border:2px solid #e2e8f0;font-size:1rem;font-family:inherit;background:#f8fafc;transition:border-color .2s,box-shadow .2s;}
+input:focus,select:focus,textarea:focus{outline:none;border-color:var(--main);box-shadow:0 0 0 4px rgba(79,70,229,.12);}
+textarea{min-height:130px;resize:vertical;}
+form .btn-main{width:100%;}
+#formMsg{display:none;text-align:center;font-weight:700;padding:14px;border-radius:12px;}
+footer{background:#1e1b4b;color:#c7d2fe;text-align:center;padding:36px 5%;}
+footer a{color:#fff;font-weight:700;}
+.wa-float{position:fixed;bottom:22px;left:22px;z-index:99;background:var(--green);color:#fff;font-weight:700;padding:14px 24px;border-radius:50px;box-shadow:0 8px 24px rgba(37,211,102,.5);animation:pulse 2s infinite;}
+@keyframes pulse{0%{box-shadow:0 0 0 0 rgba(37,211,102,.6)}70%{box-shadow:0 0 0 20px rgba(37,211,102,0)}100%{box-shadow:0 0 0 0 rgba(37,211,102,0)}}
+@media(max-width:800px){.hero,.about,.contact,.project{grid-template-columns:1fr;}.hero h1{font-size:2.2rem;}nav{justify-content:center;padding:10px 4%;}nav ul{gap:10px 16px;justify-content:center;font-size:.92rem;}section{padding:56px 5%;}.hero{padding:60px 5% 50px;}.contact-info,form,.feedback{padding:22px;}}
+</style>
+</head>
+<body>
+
+<div id="welcome"><h1>أهلاً بيك</h1><p>موقع يوسف سردار</p></div>
+<button id="toTop" type="button" aria-label="ارجع لفوق">↑</button>
+
+<nav>
+  <div class="logo">Youssef Serdar</div>
+  <ul>
+    <li><a href="#about">من أنا</a></li>
+    <li><a href="#services">الخدمات</a></li>
+    <li><a href="#skills">مهاراتي</a></li>
+    <li><a href="#process">طريقة الشغل</a></li>
+    <li><a href="#pricing">الأسعار</a></li>
+    <li><a href="#work">أعمالي</a></li>
+    <li><a href="#faq">أسئلة</a></li>
+    <li><a href="#contact">تواصل</a></li>
+    <li><button id="themeBtn" type="button">🌙 داكن</button></li>
+    <li><button id="langBtn" type="button">EN</button></li>
+  </ul>
+</nav>
+
+<header class="hero">
+  <div>
+    <h1>أهلاً، أنا <span>يوسف سردار</span><br>مطوّر مواقع ويب</h1>
+    <p>بعمل مواقع بسيطة وسريعة وبتشتغل كويس على الموبايل، من الفكرة لحد ما تبقى أونلاين.</p>
+    <div class="hero-btns">
+      <a class="btn btn-wa" href="https://wa.me/201029882644" target="_blank" rel="noopener">كلمني على واتساب</a>
+      <a class="btn btn-main" href="#contact">ابعتلي طلبك</a>
+      <button class="btn btn-main" type="button" id="downloadBtn">حمّل الموقع</button>
+    </div>
+  </div>
+  <div class="hero-card">
+    <div class="avatar">Y</div>
+    <h3>Youssef Serdar</h3>
+    <p>HTML · CSS</p>
+  </div>
+</header>
+
+<section id="about">
+  <h2>من أنا</h2>
+  <p class="sub">كلمتين عني</p>
+  <div class="about">
+    <div>
+      <p>أنا يوسف، مطوّر ويب بحب أحوّل الفكرة لموقع حقيقي نضيف وسهل يتستخدم.</p>
+      <p>موقعي "أثر" عن الحفاظ على البيئة جاب المركز الثاني في مسابقة عقول خضراء، وده خلّاني أهتم أكتر بالتفاصيل وبإن الموقع يوصّل رسالته.</p>
+    </div>
+    <div class="skills">
+      <span>HTML</span><span>CSS</span><span>تصميم متجاوب</span><span>Flexbox</span><span>Grid</span>
+    </div>
+  </div>
+</section>
+
+<section id="services">
+  <h2>خدماتي</h2>
+  <p class="sub">اللي ممكن أعمله لك</p>
+  <div class="grid">
+    <div class="card"><h3>مواقع شركات</h3><p>موقع رسمي يعرّف بشركتك وخدماتك.</p></div>
+    <div class="card"><h3>متاجر إلكترونية</h3><p>صفحات منتجات واضحة وسهلة التصفح.</p></div>
+    <div class="card"><h3>صفحات شخصية</h3><p>موقع يعرض أعمالك وسيرتك الذاتية.</p></div>
+    <div class="card"><h3>صفحات هبوط</h3><p>صفحة واحدة مركّزة لمنتج أو إعلان.</p></div>
+    <div class="card"><h3>تصميم متجاوب</h3><p>الموقع يظهر مظبوط على الموبايل والتابلت والكمبيوتر.</p></div>
+    <div class="card"><h3>تعديل مواقع</h3><p>تحديث وتطوير موقعك القديم من غير ما تبدأ من الأول.</p></div>
+  </div>
+</section>
+
+<section id="skills">
+  <h2>مهاراتي</h2>
+  <p class="sub">الأدوات اللي بشتغل بيها</p>
+  <div class="faq-wrap">
+    <div class="skill-row"><div class="top"><span>HTML</span><span>100%</span></div><div class="bar"><span data-w="100"></span></div></div>
+    <div class="skill-row"><div class="top"><span>CSS</span><span>99%</span></div><div class="bar"><span data-w="99"></span></div></div>
+    <div class="skill-row"><div class="top"><span>تصميم متجاوب</span><span>99%</span></div><div class="bar"><span data-w="99"></span></div></div>
+  </div>
+</section>
+
+<section id="process">
+  <h2>طريقة الشغل</h2>
+  <p class="sub">أربع خطوات من الفكرة للتسليم</p>
+  <div class="steps">
+    <div class="step"><h3>نتكلم</h3><p>أسمع فكرتك وأفهم اللي محتاجه.</p></div>
+    <div class="step"><h3>أصمم</h3><p>أجهّز الشكل ونتفق عليه.</p></div>
+    <div class="step"><h3>أبني</h3><p>أكتب الكود وأظبطه على كل الشاشات.</p></div>
+    <div class="step"><h3>أسلّم</h3><p>نراجع سوا وأسلّمك الموقع جاهز.</p></div>
+  </div>
+</section>
+
+<section id="pricing">
+  <h2>الأسعار</h2>
+  <p class="sub">السعر بيتحدد حسب المطلوب، وبتعرفه قبل ما أبدأ</p>
+  <div class="plans">
+    <div class="plan"><h3>صفحة هبوط</h3><p>صفحة واحدة مركّزة لمنتج أو إعلان.</p><span class="price">ابعتلي طلبك وهقولك السعر</span><a class="btn btn-main" href="#contact">اطلب الباقة</a></div>
+    <div class="plan"><h3>صفحة شخصية</h3><p>موقع يعرض أعمالك وسيرتك الذاتية.</p><span class="price">ابعتلي طلبك وهقولك السعر</span><a class="btn btn-main" href="#contact">اطلب الباقة</a></div>
+    <div class="plan"><h3>موقع شركة</h3><p>موقع كامل بعدة صفحات يعرّف بشركتك وخدماتك.</p><span class="price">ابعتلي طلبك وهقولك السعر</span><a class="btn btn-main" href="#contact">اطلب الباقة</a></div>
+  </div>
+</section>
+
+<section id="work">
+  <h2>أعمالي</h2>
+  <p class="sub">مشروع حقيقي اتعمل واتكرّم</p>
+  <div class="project">
+    <div class="side"><b>ATHAR</b><span>أثر · الحفاظ على البيئة</span></div>
+    <div class="body">
+      <span class="badge">المركز الثاني · مسابقة عقول خضراء</span>
+      <h3>موقع أثر</h3>
+      <p>موقع عن الحفاظ على البيئة، شاركت بيه في مسابقة عقول خضراء وحصلت على المركز الثاني.</p>
+      <a class="btn btn-main" href="https://moustafasaleh370-art.github.io/ATHAR/" target="_blank" rel="noopener">افتح الموقع</a>
+    </div>
+    <div class="feedback">
+      <h3>شاركنا رأيك عن موقع أثر</h3>
+      <p class="fb-sub">جرّبت الموقع؟ قولنا رأيك وهيوصلني على الإيميل.</p>
+      <form id="feedbackForm" action="https://api.web3forms.com/submit" method="POST">
+        <input type="hidden" name="access_key" value="f0aa5d3b-36e1-4dbb-a72c-03b2e31b3b4e">
+        <input type="hidden" name="subject" value="رأي جديد عن موقع أثر">
+        <div><label for="fn">الاسم</label><input id="fn" type="text" name="name" required></div>
+        <div><label for="fr">تقييمك</label>
+          <select id="fr" name="rating">
+            <option>ممتاز</option>
+            <option>جيد جداً</option>
+            <option>جيد</option>
+            <option>محتاج تحسين</option>
+          </select>
+        </div>
+        <div><label for="fm">رأيك</label><textarea id="fm" name="message" required></textarea></div>
+        <button class="btn btn-main" type="submit" id="fbBtn">إرسال رأيي</button>
+        <p id="fbMsg" style="display:none;text-align:center;font-weight:700;padding:14px;border-radius:12px;"></p>
+      </form>
+    </div>
+  </div>
+</section>
+
+<section id="faq">
+  <h2>أسئلة شائعة</h2>
+  <p class="sub">اضغط على السؤال عشان تشوف الإجابة</p>
+  <div class="faq-wrap">
+    <details><summary>الموقع بياخد كام يوم؟</summary><p>حسب حجم الموقع. بنتفق على المدة قبل ما أبدأ.</p></details>
+    <details><summary>الموقع هيشتغل على الموبايل؟</summary><p>أيوه، كل مواقعي متجاوبة مع كل المقاسات.</p></details>
+    <details><summary>إزاي أتواصل معاك؟</summary><p>على واتساب مباشرة، أو املأ الفورم تحت وهيوصلني على الإيميل.</p></details>
+    <details><summary>ينفع تعدّل في موقعي القديم؟</summary><p>أيوه، قولي إيه المطلوب وأقولك إزاي نعمله.</p></details>
+  </div>
+</section>
+
+<section id="contact">
+  <h2>تواصل معي</h2>
+  <p class="sub">اختار الطريقة اللي تريحك</p>
+  <div class="contact">
+    <div class="contact-info">
+      <h3>خلّينا نبدأ مشروعك</h3>
+      <p>أسرع طريقة واتساب. ولو مش متاح عندك، املأ الفورم وهرد عليك على الإيميل.</p>
+      <a class="btn btn-wa" href="https://wa.me/201029882644" target="_blank" rel="noopener">واتساب: 01029882644</a>
+    </div>
+    <form id="contactForm" action="https://api.web3forms.com/submit" method="POST">
+      <input type="hidden" name="access_key" value="f0aa5d3b-36e1-4dbb-a72c-03b2e31b3b4e">
+      <input type="hidden" name="subject" value="طلب موقع جديد من موقع Youssef Serdar">
+      <div><label for="n">الاسم بالكامل</label><input id="n" type="text" name="name" placeholder="الاسم الأول والأخير" required></div>
+      <div><label for="e">الإيميل</label><input id="e" type="email" name="email" required></div>
+      <div><label for="p">رقم التليفون</label><input id="p" type="tel" name="phone" placeholder="01xxxxxxxxx" required></div>
+      <div><label for="t">نوع الموقع</label>
+        <select id="t" name="project_type">
+          <option>موقع شركة</option>
+          <option>صفحة شخصية</option>
+          <option>صفحة هبوط</option>
+          <option>نشر مواقع</option>
+          <option>تعديل مواقع</option>
+          <option>شيء آخر</option>
+        </select>
+      </div>
+      <div><label for="age">السن</label><input id="age" type="number" name="age" min="10" max="99" placeholder="مثال: 25" required></div>
+      <div><label for="gov">المحافظة</label>
+        <select id="gov" name="governorate" required>
+          <option value="">اختار محافظتك</option>
+          <option>القاهرة</option>
+          <option>الجيزة</option>
+          <option>الإسكندرية</option>
+          <option>القليوبية</option>
+          <option>الشرقية</option>
+          <option>الدقهلية</option>
+          <option>الغربية</option>
+          <option>المنوفية</option>
+          <option>البحيرة</option>
+          <option>كفر الشيخ</option>
+          <option>دمياط</option>
+          <option>بورسعيد</option>
+          <option>الإسماعيلية</option>
+          <option>السويس</option>
+          <option>شمال سيناء</option>
+          <option>جنوب سيناء</option>
+          <option>الفيوم</option>
+          <option>بني سويف</option>
+          <option>المنيا</option>
+          <option>أسيوط</option>
+          <option>سوهاج</option>
+          <option>قنا</option>
+          <option>الأقصر</option>
+          <option>أسوان</option>
+          <option>البحر الأحمر</option>
+          <option>الوادي الجديد</option>
+          <option>مطروح</option>
+        </select>
+      </div>
+      <div><label for="pay">طريقة الدفع</label>
+        <select id="pay" name="payment_method">
+          <option>إنستا باي</option>
+          <option>فودافون كاش</option>
+        </select>
+      </div>
+      <div><label>قيّم الموقع</label>
+        <div class="stars-input">
+          <input type="radio" id="s5" name="rating" value="5 نجوم" required><label for="s5" title="ممتاز">★</label>
+          <input type="radio" id="s4" name="rating" value="4 نجوم"><label for="s4" title="جيد جداً">★</label>
+          <input type="radio" id="s3" name="rating" value="3 نجوم"><label for="s3" title="جيد">★</label>
+          <input type="radio" id="s2" name="rating" value="نجمتين"><label for="s2" title="مقبول">★</label>
+          <input type="radio" id="s1" name="rating" value="نجمة واحدة"><label for="s1" title="ضعيف">★</label>
+        </div>
+      </div>
+      <div><label for="m">تفاصيل الطلب</label><textarea id="m" name="message" required></textarea></div>
+      <button class="btn btn-main" type="submit" id="sendBtn">إرسال الطلب</button>
+      <p id="formMsg"></p>
+    </form>
+  </div>
+</section>
+
+<footer>
+  <p>© 2027 <a href="#">Youssef Serdar</a></p>
+</footer>
+
+<a class="wa-float" href="https://wa.me/201029882644" target="_blank" rel="noopener">واتساب</a>
+
+<script>
+const EN = {
+'من أنا':'About','الخدمات':'Services','خدماتي':'My Services','طريقة الشغل':'How I Work','أعمالي':'My Work','تواصل معاي':'Contact Me','مهاراتي':'Skills','طريقة الشغل':'Process','الأسعار':'Pricing','أعمالي':'Work','أسئلة':'FAQ','تواصل':'Contact',
+'🌙 داكن':'🌙 Dark','☀️ فاتح':'☀️ Light',
+'أهلاً بيك':'Welcome','موقع يوسف سردار':"Youssef Serdar's website",
+'أهلاً، أنا ':"Hi, I'm ",'يوسف سردار':'Youssef Serdar','مطوّر مواقع ويب':'Web Developer',
+'بعمل مواقع بسيطة وسريعة وبتشتغل كويس على الموبايل، من الفكرة لحد ما تبقى أونلاين.':'I build simple, fast websites that work great on mobile, from the idea to going online.',
+'كلمني على واتساب':'Chat on WhatsApp','ابعتلي طلبك':'Send me your request','حمّل الموقع':'Download site',
+'كلمتين عني':'A few words about me',
+'أنا يوسف، مطوّر ويب بحب أحوّل الفكرة لموقع حقيقي نضيف وسهل يتستخدم.':"I'm Youssef, a web developer who loves turning an idea into a real, clean, easy-to-use website.",
+'موقعي "أثر" عن الحفاظ على البيئة جاب المركز الثاني في مسابقة عقول خضراء، وده خلّاني أهتم أكتر بالتفاصيل وبإن الموقع يوصّل رسالته.':'My website "Athar" about protecting the environment won second place in the Green Minds competition, which made me care even more about details and about a site delivering its message.',
+'تصميم متجاوب':'Responsive design',
+'اللي ممكن أعمله لك':'What I can do for you',
+'مواقع شركات':'Company websites','موقع رسمي يعرّف بشركتك وخدماتك.':'An official site that introduces your company and services.',
+'متاجر إلكترونية':'Online stores','صفحات منتجات واضحة وسهلة التصفح.':'Clear, easy-to-browse product pages.',
+'صفحات شخصية':'Personal pages','موقع يعرض أعمالك وسيرتك الذاتية.':'A site that showcases your work and resume.',
+'صفحات هبوط':'Landing pages','صفحة واحدة مركّزة لمنتج أو إعلان.':'One focused page for a product or an ad.',
+'الموقع يظهر مظبوط على الموبايل والتابلت والكمبيوتر.':'Your site looks right on mobile, tablet and desktop.',
+'تعديل مواقع':'Website edits','تحديث وتطوير موقعك القديم من غير ما تبدأ من الأول.':'Update and improve your old site without starting over.',
+'الأدوات اللي بشتغل بيها':'The tools I work with',
+'أربع خطوات من الفكرة للتسليم':'Four steps from idea to delivery',
+'نتكلم':'We talk','أسمع فكرتك وأفهم اللي محتاجه.':'I listen to your idea and understand what you need.',
+'أصمم':'I design','أجهّز الشكل ونتفق عليه.':'I prepare the look and we agree on it.',
+'أبني':'I build','أكتب الكود وأظبطه على كل الشاشات.':'I write the code and tune it for every screen.',
+'أسلّم':'I deliver','نراجع سوا وأسلّمك الموقع جاهز.':'We review together and I hand over the finished site.',
+'السعر بيتحدد حسب المطلوب، وبتعرفه قبل ما أبدأ':"The price depends on what you need, and you'll know it before I start",
+'صفحة هبوط':'Landing page','صفحة شخصية':'Personal page','موقع شركة':'Company website',
+'موقع كامل بعدة صفحات يعرّف بشركتك وخدماتك.':'A full multi-page site that introduces your company and services.',
+'ابعتلي طلبك وهقولك السعر':'Send me your request and I will tell you the price','اطلب الباقة':'Order this plan',
+'مشروع حقيقي اتعمل واتكرّم':'A real project that was built and awarded',
+'أثر · الحفاظ على البيئة':'Athar · Protecting the environment',
+'المركز الثاني · مسابقة عقول خضراء':'Second place · Green Minds competition',
+'موقع أثر':'Athar website',
+'موقع عن الحفاظ على البيئة، شاركت بيه في مسابقة عقول خضراء وحصلت على المركز الثاني.':'A website about protecting the environment. I entered it in the Green Minds competition and won second place.',
+'افتح الموقع':'Open the site',
+'شاركنا رأيك عن موقع أثر':'Share your opinion about the Athar website',
+'جرّبت الموقع؟ قولنا رأيك وهيوصلني على الإيميل.':'Tried the site? Tell us what you think and it will reach me by email.',
+'الاسم':'Name','تقييمك':'Your rating','رأيك':'Your opinion','ممتاز':'Excellent','جيد جداً':'Very good','جيد':'Good','محتاج تحسين':'Needs improvement','إرسال رأيي':'Send my opinion',
+'أسئلة شائعة':'Frequently asked questions','اضغط على السؤال عشان تشوف الإجابة':'Tap a question to see the answer',
+'الموقع بياخد كام يوم؟':'How many days does a site take?','حسب حجم الموقع. بنتفق على المدة قبل ما أبدأ.':'It depends on the size. We agree on the timeline before I start.',
+'الموقع هيشتغل على الموبايل؟':'Will the site work on mobile?','أيوه، كل مواقعي متجاوبة مع كل المقاسات.':'Yes, all my sites are responsive on every screen size.',
+'إزاي أتواصل معاك؟':'How can I contact you?','على واتساب مباشرة، أو املأ الفورم تحت وهيوصلني على الإيميل.':'Directly on WhatsApp, or fill the form below and it will reach me by email.',
+'ينفع تعدّل في موقعي القديم؟':'Can you edit my old site?','أيوه، قولي إيه المطلوب وأقولك إزاي نعمله.':'Yes, tell me what you need and I will explain how we do it.',
+'تواصل معي':'Contact me','اختار الطريقة اللي تريحك':'Pick the way that suits you',
+'خلّينا نبدأ مشروعك':"Let's start your project",
+'أسرع طريقة واتساب. ولو مش متاح عندك، املأ الفورم وهرد عليك على الإيميل.':"WhatsApp is the fastest way. If it isn't available, fill the form and I'll reply by email.",
+'واتساب: 01029882644':'WhatsApp: 01029882644','واتساب':'WhatsApp',
+'الاسم بالكامل':'Full name','الإيميل':'Email','رقم التليفون':'Phone number','نوع الموقع':'Site type',
+'متجر إلكتروني':'Online store','نشر مواقع':'Website publishing','شيء آخر':'Something else',
+'السن':'Age','المحافظة':'Governorate','اختار محافظتك':'Choose your governorate','طريقة الدفع':'Payment method','إنستا باي':'InstaPay','فودافون كاش':'Vodafone Cash',
+'قيّم الموقع':'Rate the site','تفاصيل الطلب':'Request details','إرسال الطلب':'Send request'
+};
+const AR = {};
+for (const k in EN) AR[EN[k]] = k;
+const textNodes = [];
+(function collect(node) {
+  node.childNodes.forEach(function (n) {
+    if (n.nodeType === 3 && n.nodeValue.trim()) textNodes.push({ node: n, ar: n.nodeValue });
+    else if (n.nodeType === 1 && !['SCRIPT', 'STYLE'].includes(n.tagName)) collect(n);
+  });
+})(document.body);
+function translateTo(lang) {
+  textNodes.forEach(function (t) {
+    const key = t.ar.trim();
+    if (lang === 'en' && EN[key]) t.node.nodeValue = t.ar.replace(key, EN[key]);
+    else if (lang === 'ar') t.node.nodeValue = t.ar;
+  });
+  document.documentElement.lang = lang;
+  document.documentElement.dir = lang === 'en' ? 'ltr' : 'rtl';
+  document.getElementById('langBtn').textContent = lang === 'en' ? 'عربي' : 'EN';
+  localStorage.setItem('lang', lang);
+}
+document.getElementById('langBtn').addEventListener('click', function () {
+  translateTo(document.documentElement.lang === 'en' ? 'ar' : 'en');
+});
+if (localStorage.getItem('lang') === 'en') translateTo('en');
+
+window.addEventListener('load', function () {
+  setTimeout(function () { document.getElementById('welcome').classList.add('hide'); }, 1400);
+});
+const toTop = document.getElementById('toTop');
+window.addEventListener('scroll', function () {
+  toTop.classList.toggle('show', window.scrollY > 500);
+});
+toTop.addEventListener('click', function () {
+  window.scrollTo({ top: 0, behavior: 'smooth' });
+});
+
+const bars = document.querySelectorAll('.bar span');
+const barObserver = new IntersectionObserver(function (entries) {
+  entries.forEach(function (entry) {
+    if (entry.isIntersecting) {
+      entry.target.style.width = entry.target.dataset.w + '%';
+      barObserver.unobserve(entry.target);
+    }
+  });
+}, { threshold: 0.4 });
+bars.forEach(function (b) { barObserver.observe(b); });
+
+document.getElementById('downloadBtn').addEventListener('click', function () {
+  const html = '<!DOCTYPE html>\n' + document.documentElement.outerHTML;
+  const blob = new Blob([html], { type: 'text/html;charset=utf-8' });
+  const a = document.createElement('a');
+  a.href = URL.createObjectURL(blob);
+  a.download = 'youssef-serdar.html';
+  document.body.appendChild(a);
+  a.click();
+  a.remove();
+  URL.revokeObjectURL(a.href);
+});
+
+const themeBtn = document.getElementById('themeBtn');
+function applyTheme(dark) {
+  document.body.classList.toggle('dark', dark);
+  themeBtn.textContent = dark ? '☀️ فاتح' : '🌙 داكن';
+}
+applyTheme(localStorage.getItem('theme') === 'dark');
+themeBtn.addEventListener('click', function () {
+  const dark = !document.body.classList.contains('dark');
+  localStorage.setItem('theme', dark ? 'dark' : 'light');
+  applyTheme(dark);
+});
+
+const form = document.getElementById('contactForm');
+const msg = document.getElementById('formMsg');
+const btn = document.getElementById('sendBtn');
+const nameInput = document.getElementById('n');
+nameInput.addEventListener('input', function () { nameInput.setCustomValidity(''); });
+form.addEventListener('submit', async function (e) {
+  e.preventDefault();
+  const fullName = nameInput.value.trim().split(/\s+/);
+  if (fullName.length < 2) {
+    nameInput.setCustomValidity('لازم تكتب اسمك بالكامل');
+    nameInput.reportValidity();
+    return;
+  }
+  btn.disabled = true;
+  btn.textContent = 'جاري الإرسال...';
+  try {
+    const res = await fetch(form.action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(form)
+    });
+    const data = await res.json();
+    if (data.success) {
+      msg.style.display = 'block';
+      msg.style.background = '#dcfce7';
+      msg.style.color = '#166534';
+      msg.textContent = 'تم إرسال طلبك بنجاح. هتوصلك رسالة على إيميلك أو هنكلمك قريباً. شكراً ليك!';
+      form.reset();
+    } else {
+      throw new Error('failed');
+    }
+  } catch (err) {
+    msg.style.display = 'block';
+    msg.style.background = '#fee2e2';
+    msg.style.color = '#991b1b';
+    msg.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني أو كلمني على واتساب.';
+  }
+  btn.disabled = false;
+  btn.textContent = 'إرسال الطلب';
+});
+const fbForm = document.getElementById('feedbackForm');
+const fbMsg = document.getElementById('fbMsg');
+const fbBtn = document.getElementById('fbBtn');
+fbForm.addEventListener('submit', async function (e) {
+  e.preventDefault();
+  fbBtn.disabled = true;
+  fbBtn.textContent = 'جاري الإرسال...';
+  try {
+    const res = await fetch(fbForm.action, {
+      method: 'POST',
+      headers: { 'Accept': 'application/json' },
+      body: new FormData(fbForm)
+    });
+    const data = await res.json();
+    if (data.success) {
+      fbMsg.style.display = 'block';
+      fbMsg.style.background = '#dcfce7';
+      fbMsg.style.color = '#166534';
+      fbMsg.textContent = 'شكراً على رأيك، وصلني!';
+      fbForm.reset();
+    } else {
+      throw new Error('failed');
+    }
+  } catch (err) {
+    fbMsg.style.display = 'block';
+    fbMsg.style.background = '#fee2e2';
+    fbMsg.style.color = '#991b1b';
+    fbMsg.textContent = 'حصلت مشكلة في الإرسال، جرّب تاني.';
+  }
+  fbBtn.disabled = false;
+  fbBtn.textContent = 'إرسال رأيي';
+});
+</script>
+</body>
+</html>
